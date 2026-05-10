@@ -1,0 +1,153 @@
+#include<iostream>
+using namespace std;
+
+class node
+{
+public:
+    int data;
+    node *left;
+    node *right;
+};
+
+// Function to insert node level-wise
+node* insert(node *root, int data)
+{
+    if(root == NULL)
+    {
+        root = new node();
+        root->data = data;
+        root->left = NULL;
+        root->right = NULL;
+        return root;
+    }
+
+    // Simple queue implementation using array
+    node* q[100];
+    int front = 0, rear = 0;
+
+    q[rear++] = root;
+
+    while(front < rear)
+    {
+        node *temp = q[front++];
+
+        // Insert at left side
+        if(temp->left == NULL)
+        {
+            temp->left = new node();
+            temp->left->data = data;
+            temp->left->left = NULL;
+            temp->left->right = NULL;
+            return root;
+        }
+        else
+        {
+            q[rear++] = temp->left;
+        }
+
+        // Insert at right side
+        if(temp->right == NULL)
+        {
+            temp->right = new node();
+            temp->right->data = data;
+            temp->right->left = NULL;
+            temp->right->right = NULL;
+            return root;
+        }
+        else
+        {
+            q[rear++] = temp->right;
+        }
+    }
+
+    return root;
+}
+
+// DFS Traversal (Preorder)
+void dfs(node *root)
+{
+    if(root == NULL)
+        return;
+
+    // Visit root node
+    cout << root->data << " ";
+
+    // Traverse left subtree
+    dfs(root->left);
+
+    // Traverse right subtree
+    dfs(root->right);
+}
+
+int main()
+{
+    node *root = NULL;
+    int data;
+    char choice;
+
+    do
+    {
+        cout << "Enter data: ";
+        cin >> data;
+
+        root = insert(root, data);
+
+        cout << "Do you want to insert another node? (y/n): ";
+        cin >> choice;
+
+    } while(choice == 'y' || choice == 'Y');
+
+    cout << "\nDFS Traversal: ";
+    dfs(root);
+
+    return 0;
+}
+
+/*
+
+Instructions to Take Input:
+
+1. Run the program.
+2. Enter integer values one by one.
+3. After every value, program asks:
+      Do you want to insert another node? (y/n)
+
+4. Press:
+      y  -> to insert more nodes
+      n  -> to stop input
+
+Example Input:
+
+Enter data: 1
+Do you want to insert another node? (y/n): y
+
+Enter data: 2
+Do you want to insert another node? (y/n): y
+
+Enter data: 3
+Do you want to insert another node? (y/n): y
+
+Enter data: 4
+Do you want to insert another node? (y/n): n
+
+Tree Created:
+
+        1
+       / \
+      2   3
+     /
+    4
+
+DFS Traversal Output:
+1 2 4 3
+
+Explanation:
+DFS (Depth First Search) visits nodes depth-wise.
+
+Traversal Order in Preorder DFS:
+Root -> Left -> Right
+
+Step-by-step:
+1 -> 2 -> 4 -> 3
+
+*/

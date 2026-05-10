@@ -1,0 +1,168 @@
+#include<iostream>
+#include<queue>
+using namespace std;
+
+class node
+{
+public:
+    int data;
+    node *left;
+    node *right;
+};
+
+// Function to insert node level-wise
+node* insert(node *root, int data)
+{
+    if(root == NULL)
+    {
+        root = new node();
+        root->data = data;
+        root->left = NULL;
+        root->right = NULL;
+        return root;
+    }
+
+    queue<node*> q;
+    q.push(root);
+
+    while(!q.empty())
+    {
+        node *temp = q.front();
+        q.pop();
+
+        // Insert at left side
+        if(temp->left == NULL)
+        {
+            temp->left = new node();
+            temp->left->data = data;
+            temp->left->left = NULL;
+            temp->left->right = NULL;
+            return root;
+        }
+        else
+        {
+            q.push(temp->left);
+        }
+
+        // Insert at right side
+        if(temp->right == NULL)
+        {
+            temp->right = new node();
+            temp->right->data = data;
+            temp->right->left = NULL;
+            temp->right->right = NULL;
+            return root;
+        }
+        else
+        {
+            q.push(temp->right);
+        }
+    }
+
+    return root;
+}
+
+// BFS Traversal Function
+void bfs(node *root)
+{
+    if(root == NULL)
+        return;
+
+    queue<node*> q;
+    q.push(root);
+
+    while(!q.empty())
+    {
+        node *current = q.front();
+        q.pop();
+
+        cout << current->data << " ";
+
+        // Insert left child into queue
+        if(current->left != NULL)
+            q.push(current->left);
+
+        // Insert right child into queue
+        if(current->right != NULL)
+            q.push(current->right);
+    }
+}
+
+int main()
+{
+    node *root = NULL;
+    int data;
+    char choice;
+
+    do
+    {
+        cout << "Enter data: ";
+        cin >> data;
+
+        root = insert(root, data);
+
+        cout << "Do you want to insert another node? (y/n): ";
+        cin >> choice;
+
+    } while(choice == 'y' || choice == 'Y');
+
+    cout << "\nBFS Traversal: ";
+    bfs(root);
+
+    return 0;
+}
+
+/*
+
+Instructions to Take Input:
+
+1. Run the program.
+2. Enter integer values one by one.
+3. After every value, program asks:
+      Do you want to insert another node? (y/n)
+
+4. Press:
+      y  -> to insert more nodes
+      n  -> to stop input
+
+
+Example Input:
+
+Enter data: 1
+Do you want to insert another node? (y/n): y
+
+Enter data: 2
+Do you want to insert another node? (y/n): y
+
+Enter data: 3
+Do you want to insert another node? (y/n): y
+
+Enter data: 4
+Do you want to insert another node? (y/n): n
+
+
+Tree Created:
+
+        1
+       / \
+      2   3
+     /
+    4
+
+
+BFS Traversal Output:
+1 2 3 4
+
+
+Explanation:
+BFS (Breadth First Search) visits nodes level by level.
+
+Traversal Order:
+Level 1 -> 1
+Level 2 -> 2 3
+Level 3 -> 4
+
+Step-by-step:
+1 -> 2 -> 3 -> 4
+
+*/

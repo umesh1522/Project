@@ -1,0 +1,120 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+
+    cout << "Enter size of vectors: ";
+    cin >> n;
+
+    int a[n], b[n], c[n];
+
+    // Input first vector
+    cout << "Enter first vector elements: ";
+
+    for(int i=0; i<n; i++)
+    {
+        cin >> a[i];
+    }
+
+    // Input second vector
+    cout << "Enter second vector elements: ";
+
+    for(int i=0; i<n; i++)
+    {
+        cin >> b[i];
+    }
+
+    // Vector Addition
+    for(int i=0; i<n; i++)
+    {
+        c[i] = a[i] + b[i];
+    }
+
+    // Display Result
+    cout << "\nResultant Vector: ";
+
+    for(int i=0; i<n; i++)
+    {
+        cout << c[i] << " ";
+    }
+
+    return 0;
+}
+
+/*
+
+Instructions to Take Input:
+
+1. Run the program.
+2. Enter size of vectors.
+3. Enter elements of first vector.
+4. Enter elements of second vector.
+
+
+Example Input:
+
+Enter size of vectors: 5
+
+Enter first vector elements:
+1 2 3 4 5
+
+Enter second vector elements:
+6 7 8 9 10
+
+
+Vector Addition Process:
+
+First Vector:
+1 2 3 4 5
+
+Second Vector:
+6 7 8 9 10
+
+
+Addition:
+
+1 + 6 = 7
+2 + 7 = 9
+3 + 8 = 11
+4 + 9 = 13
+5 + 10 = 15
+
+
+Final Resultant Vector:
+
+7 9 11 13 15
+
+
+Explanation:
+
+Vector Addition means adding corresponding
+elements of two vectors.
+
+Formula:
+
+C[i] = A[i] + B[i]
+
+Where:
+A = First Vector
+B = Second Vector
+C = Resultant Vector
+
+
+Applications:
+- Graphics Processing
+- Machine Learning
+- Scientific Computing
+- CUDA Parallel Computing
+
+
+Compilation Command:
+
+g++ filename.cpp
+
+Run Command:
+
+./a.out
+
+*/
